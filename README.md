@@ -1,13 +1,15 @@
-# 函数图鉴 · 高等数学
+<h1 align="center">函数图鉴 · 高等数学</h1>
 
-**104 幅函数图像 · 9 大族 · 6 类计算绘图引擎 · 一张可交互、可导出的海报**
+<p align="center"><b>104 幅函数图像 · 9 大族 · 6 类计算绘图引擎 · 一张可交互、可导出的海报</b></p>
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-bqtree.github.io-D7492B?style=for-the-badge&logo=githubpages&logoColor=white)](https://bqtree.github.io/calculus-function-atlas/)
-[![Download](https://img.shields.io/badge/Download-Releases-17140F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bqtree/calculus-function-atlas/releases/tag/v1.0.0)
-[![License](https://img.shields.io/badge/License-MIT-2453C6?style=for-the-badge)](LICENSE)
-[![Functions](https://img.shields.io/badge/Functions-104-4E7B21?style=for-the-badge)]()
+<p align="center">
+  <a href="https://bqtree.github.io/calculus-function-atlas/"><img src="https://img.shields.io/badge/Live_Demo-bqtree.github.io-D7492B?style=for-the-badge&logo=githubpages&logoColor=white" alt="在线网页 Live Demo"></a>
+  <a href="https://github.com/bqtree/calculus-function-atlas/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Download-Releases-17140F?style=for-the-badge&logo=github&logoColor=white" alt="下载海报 Releases"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2453C6?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://bqtree.github.io/calculus-function-atlas/"><img src="https://img.shields.io/badge/Functions-104-4E7B21?style=for-the-badge" alt="104 Functions"></a>
+</p>
 
-## 🌐 [**点击进入在线网页 · bqtree.github.io/calculus-function-atlas**](https://bqtree.github.io/calculus-function-atlas/)
+<h2 align="center">🌐 <a href="https://bqtree.github.io/calculus-function-atlas/">点击进入在线网页 · bqtree.github.io/calculus-function-atlas</a></h2>
 
 <p align="center">
   <a href="https://bqtree.github.io/calculus-function-atlas/">
