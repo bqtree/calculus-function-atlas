@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>函数图鉴 · 高等数学 104 幅函数图像海报</title>
+  <meta name="description" content="高等数学函数图鉴：104 幅由数值计算绘制的函数图像，涵盖初等函数、常考非初等特殊函数、病态函数、参数与极坐标曲线、空间曲面，可导出高清 PNG / PDF 海报。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23D7492B'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='44' text-anchor='middle' fill='%23FBF3E8'%3E%C6%92%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="函数图鉴首页">
+        <span class="brand-mark" aria-hidden="true">ƒ</span>
+        <span class="brand-text">
+          <span class="brand-name">函数图鉴</span>
+          <span class="brand-sub">高等数学 · 104 幅图像</span>
+        </span>
+      </a>
+
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="8.6" cy="8.6" r="5.6" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M13 13l4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索函数、公式或考点，例如「间断点」「Gamma」「摆线」" aria-label="搜索函数">
+        <span class="search-count" id="searchCount" hidden></span>
+        <kbd class="search-kbd" id="searchKbd">/</kbd>
+        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btnRandom" type="button" title="随机打开一幅函数图像">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3.2" stroke="currentColor" stroke-width="1.5"/><circle cx="7.2" cy="7.2" r="1.1" fill="currentColor"/><circle cx="12.8" cy="7.2" r="1.1" fill="currentColor"/><circle cx="10" cy="10" r="1.1" fill="currentColor"/><circle cx="7.2" cy="12.8" r="1.1" fill="currentColor"/><circle cx="12.8" cy="12.8" r="1.1" fill="currentColor"/></svg>
+          <span class="btn-label">随机一幅</span>
+        </button>
+        <div class="export-menu" id="exportMenuWrap">
+          <button class="btn primary" id="btnExport" type="button" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9.5M6.2 9.2L10 13l3.8-3.8M4 15.8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>导出海报</span>
+            <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="menu" id="exportMenu" hidden>
+            <div class="menu-head">导出为海报</div>
+            <button type="button" data-export="png2">
+              <span class="menu-ico">PNG</span>
+              <span><b>高清 PNG</b><em>3360 × 5040 px · 2× 分辨率</em></span>
+            </button>
+            <button type="button" data-export="png3">
+              <span class="menu-ico">PNG+</span>
+              <span><b>超清 PNG</b><em>5040 × 7560 px · 3× 分辨率</em></span>
+            </button>
+            <button type="button" data-export="pdf">
+              <span class="menu-ico">PDF</span>
+              <span><b>PDF 海报</b><em>594 × 891 mm · 约 60 × 90 cm 海报</em></span>
+            </button>
+            <div class="menu-foot">所有图像均由浏览器实时数值计算绘制</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="poster-shell" aria-label="函数图鉴海报">
+        <div class="poster-frame" id="posterFrame">
+          <canvas id="posterCanvas" aria-label="高等数学函数图鉴海报：104 幅函数图像"></canvas>
+          <div class="poster-overlay" id="posterOverlay"></div>
+        </div>
+        <div class="poster-caption">
+          <span class="cap-left"><i class="pulse-dot"></i>点击任意函数卡片，查看大图、关键性质与考点解析</span>
+          <span class="cap-right">原始版面 1680 × 2520 · 海报导出 2× / 3× · 支持 PDF</span>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mName">
+        <div class="modal-accent" id="mAccent"></div>
+        <button class="modal-close" id="mClose" type="button" aria-label="关闭">×</button>
+        <div class="modal-body">
+          <div class="modal-plot-col">
+            <div class="modal-plot-head">
+              <span class="fam-dot" id="mDot"></span>
+              <span id="mFam">族 01 · 幂函数 · 根式 · 有理函数</span>
+              <span class="modal-id" id="mId">A01</span>
+            </div>
+            <div class="modal-canvas-wrap" id="modalCanvasWrap">
+              <canvas id="modalCanvas"></canvas>
+              <div class="plot-tip" id="plotTip" hidden></div>
+            </div>
+            <div class="modal-plot-foot">
+              <span id="mHint">移动鼠标，读取曲线上点的坐标</span>
+              <span id="mAxisInfo" class="axis-info"></span>
+            </div>
+          </div>
+          <div class="modal-info-col">
+            <div class="modal-badges" id="mBadges"></div>
+            <h2 id="mName">二次函数</h2>
+            <div class="m-en" id="mEn">Quadratic function</div>
+            <div class="modal-formula" id="mFormula"></div>
+            <div class="m-grid">
+              <div class="m-field"><label>定义域 / 参数范围</label><div id="mDomain"></div></div>
+              <div class="m-field"><label>值域 / 坐标范围</label><div id="mRange"></div></div>
+            </div>
+            <div class="m-section">
+              <h4>关键性质</h4>
+              <ul id="mProps"></ul>
+            </div>
+            <div class="m-note">
+              <span class="note-mark">考点</span>
+              <p id="mNote"></p>
+            </div>
+            <div class="m-tags" id="mTags"></div>
+          </div>
+        </div>
+        <div class="modal-nav">
+          <button class="nav-btn" id="mPrev" type="button">← 上一幅</button>
+          <span class="nav-counter" id="mCounter">1 / 104</span>
+          <button class="nav-btn" id="mNext" type="button">下一幅 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="loading-inner">
+        <div class="loading-seal">ƒ</div>
+        <div class="loading-title">函数图鉴</div>
+        <div class="loading-text" id="loadingText">正在加载字体与公式…</div>
+        <div class="loading-bar"><span></span></div>
+        <div class="loading-sub">采样 · 求值 · 求解坐标轴位置 · 排版</div>
+      </div>
+    </div>
+
+    <div class="busy" id="busy" hidden>
+      <div class="busy-card">
+        <div class="busy-spinner"></div>
+        <div class="busy-title" id="busyTitle">正在导出海报…</div>
+        <div class="busy-sub" id="busySub">请稍候，高清渲染需要几秒钟</div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <noscript>本页面需要启用 JavaScript 才能实时计算并绘制 104 幅函数图像。</noscript>
+
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="js/math.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/catalog-base.js"></script>
+  <script src="js/catalog-1.js"></script>
+  <script src="js/catalog-2.js"></script>
+  <script src="js/catalog-3.js"></script>
+  <script src="js/formulas.js"></script>
+  <script src="js/formula-img.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.miora
+
+# Local build & release staging
+node_modules/
+release-assets/
+*.log
+
+# Local exported artifacts (published via GitHub Releases instead)
+exports/
